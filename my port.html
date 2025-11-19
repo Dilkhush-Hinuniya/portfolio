@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background: #0a0a0a;
+            color: #707070;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+
+        /* NAVBAR */
+
+        .navbar {
+            position: fixed;
+            width: 100%;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+        }
+
+        .nav-parent {
+            display: flex;
+            height: 85px;
+            width: 100%;
+            align-items: center;
+            justify-content: space-between;
+            color: #e0e0e0;
+            padding-left: 50px;
+            padding-right: 50px;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+        }
+
+        .links {
+            display: flex;
+            width: 450px;
+            justify-content: space-evenly;
+        }
+
+        .logo {
+            color: #8b5cf6;
+        }
+
+        .links a {
+            text-decoration: none;
+            color: #e0e0e0;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+
+        .links li a:hover {
+            color: #8b5cf6;
+            text-shadow: 0 10px 30px rgba(139, 92, 246, 5);
+        }
+
+        .links li {
+            list-style: none;
+        }
+
+        .parent {
+            box-sizing: content-box;
+            height: 95vh;
+            width: 93%;
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .parent::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+        }
+
+
+        /* HOME PAGE */
+
+        .hero-section {
+            padding-top: 100px;
+        }
+
+        .hero h2 {
+            color: #8b5cf6;
+            line-height: 3;
+        }
+
+        .hero h1 {
+            font-size: 80px;
+            background: linear-gradient(135deg, #e0e0e0 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+
+        .pic-parent {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .pic {
+            height: 350px;
+            width: 220px;
+            border: 1px solid red;
+            margin-right: 60px;
+            border-radius: 20px;
+            border: none;
+            background-image: url(hero.jpeg);
+            background-size: cover;
+            transform: rotateZ(-30deg);
+            box-shadow: 0 15px 50px rgba(138, 92, 246, 0.4);
+        }
+
+        .hero .p1 {
+            color: #a0a0a0;
+            font-size: 45px;
+            filter: contrast(7.57px);
+            line-height: 3;
+            margin-top: -250px;
+        }
+
+        .hero .p2 {
+            color: #707070;
+            font-size: 20px;
+            filter: contrast(3.99px);
+        }
+
+        .button1 {
+            height: 59px;
+            width: 189px;
+            margin-right: 30px;
+            padding: 15px 35px;
+            background-color: #8b5cf6;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            border: 3px solid #8b5cf6;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.6s;
+            position: relative;
+        }
+
+        .button1:hover {
+            transform: translateX8(-10px);
+            color: #8b5cf6;
+            border: 3px solid #8b5cf6;
+            background: transparent;
+            box-shadow: 0 10px 50px rgba(138, 92, 246, 0.4);
+        }
+
+        .button2 {
+            height: 59px;
+            width: 189px;
+            margin-left: 20px;
+            padding: 15px 42.23px;
+            text-decoration: none;
+            color: #8b5cf6;
+            font-weight: 600;
+            border: 3px solid #8b5cf6;
+            border-radius: 7px;
+            box-shadow: 0 10px 50px rgba(138, 92, 246, 0.4);
+            cursor: pointer;
+            transition: all 0.6s;
+            position: relative;
+        }
+
+        .button2:hover {
+            box-shadow: none;
+            color: #fff;
+            border: 3px solid #8b5cf6;
+            background-color: #8b5cf6;
+        }
+
+
+        /* ABOUT PAGE */
+
+        .about {
+            height: 100vh;
+            width: 100%;
+            padding-left: 50px;
+            background-color: #0f0f0f;
+        }
+
+        .about h1 {
+            font-size: 3rem;
+            padding-top: 6rem;
+            padding-bottom: 10rem;
+            color: #e0e0e0;
+            background: transparent !important;
+        }
+
+        .about h3 {
+            color: #707070;
+            font-size: 1rem;
+            background: transparent !important;
+            padding-right: 580px;
+        }
+
+        /* PROJECT PAGE */
+
+        .project {
+            height: 100vh;
+            width: 100%;
+            background-color: #0f0f0f;
+        }
+
+        .project-parent h1 {
+            font-size: 3rem;
+            padding-top: 6rem;
+            padding-bottom: 10rem;
+            color: #e0e0e0;
+            padding-left: 50px !important;
+            background: transparent !important;
+        }
+
+        /* CARDS */
+        .card-flex {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .card-p {
+            height: 370px;
+            width: 350px;
+            box-shadow: 0 5px 30px rgba(138, 92, 246, 0.2);
+            background-color: #131313;
+            color: #fff;
+            text-align: center;
+            border: 1px solid black;
+            border: none;
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .card-v {
+            box-shadow: 0 10px 30px rgba(138, 92, 246, 0.2);
+        }
+
+        .card-p h2 {
+            background: transparent !important;
+        }
+
+        .card-p p {
+            background: transparent !important;
+            margin-bottom: 50px;
+        }
+
+        .card-p a {
+            text-decoration: none;
+            margin-top: 100px;
+            padding: 15px 50px;
+            font-weight: 600;
+            box-shadow: none;
+            color: #fff;
+            border: 3px solid #8b5cf6;
+            background-color: #8b5cf6;
+            border: 3px solid #8b5cf6;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.6s;
+        }
+
+        .card-p a:hover {
+            color: #8b5cf6;
+            text-shadow: none;
+            background: transparent;
+            box-shadow: 0 10px 50px rgba(138, 92, 246, 0.4);
+        }
+
+
+        /* CONTECT PAGE */
+
+        .contect-pg {
+            box-sizing: content-box;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100%;
+        }
+
+        .contect-pg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.1) 0%, transparent 90%);
+        }
+
+
+        .contect-child {
+            width: 900px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contect-child h1 {
+            font-size: 3rem;
+            line-height: 10rem;
+            text-align: center;
+            color: #fff;
+        }
+
+        .contect-child p {
+            width: 600;
+            word-wrap: wrap;
+            font-size: 1.2rem;
+            text-align: center;
+            padding-bottom: 5rem;
+        }
+
+        .contect-child a {
+            padding: 20px 48px;
+            font-weight: 600;
+            border: 3px solid #8b5cf6;
+            border-radius: 7px;
+            background-color: #8b5cf6;
+            color: #fff;
+            margin-left: 307px;
+            text-decoration: none;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.6s;
+            position: relative;
+        }
+
+
+        .contect-child a:hover {
+            color: #8b5cf6;
+            border: 3px solid #8b5cf6;
+            background: transparent;
+            box-shadow: 0 10px 50px rgba(138, 92, 246, 0.4);
+        }
+
+        footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 70px;
+            width: 100%;
+            text-align: center;
+            font-size: 20px;
+        }
+
+
+        /* ===========================
+   📱 TABLET — max-width: 1024px
+   ===========================*/
+        @media (max-width: 1024px) {
+
+            .hero h1 {
+                font-size: 60px;
+            }
+            .button1, .button2, .contect-child a{
+                height: 30px;
+                width: 90px;
+                padding: 5px 14px;
+            }
+            .contect-child a{
+                margin-left: 36%;
+            }
+
+            .hero .p1 {
+                font-size: 35px;
+                margin-top: -180px;
+            }
+
+            .about h1 {
+                text-align: center;
+            }
+
+            .project-parent h1 {
+                text-align: center;
+            }
+
+            .card-flex {
+                flex-wrap: wrap;
+            }
+        }
+
+
+
+        /* ===========================
+   📱 LARGE MOBILE — max-width: 768px
+   ===========================*/
+        @media (max-width: 768px) {
+
+            /* Navbar */
+            .nav-parent {
+                height: auto;
+                padding: 20px;
+                flex-direction: column;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .links {
+                width: 100%;
+                justify-content: center;
+                gap: 30px;
+            }
+
+            /* Hero Section */
+            .parent {
+                padding: 140px 20px 50px 20px;
+
+            }
+
+            .pic-parent {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .pic {
+                transform: rotate(0deg);
+                margin-top: 20px;
+                margin-right: 0;
+                height: 280px;
+                width: 190px;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+                text-align: center;
+            }
+
+            .hero h2 {
+                text-align: center;
+            }
+
+            .hero .p1 {
+                margin-top: 0;
+                text-align: center;
+                font-size: 28px;
+            }
+
+            .hero .p2 {
+                text-align: center;
+                font-size: 18px;
+            }
+
+            .hero-btn {
+                text-align: center;
+                margin-top: 50px;
+            }
+
+            .button1,
+            .button2 {
+                width: 160px;
+                height: 50px;
+                margin-top: 10px;
+                font-size: 15px;
+            }
+
+            /* About Page */
+            .about {
+                padding: 20px;
+            }
+
+            .about h3 {
+                padding-right: 0;
+                text-align: center;
+                font-size: 1rem;
+                line-height: 1.8;
+            }
+
+            /* Project Cards */
+            .card-flex {
+                flex-direction: column;
+                align-items: center;
+                gap: 40px;
+            }
+
+            .card-v {
+                width: 90%;
+            }
+
+            video {
+                width: 100%;
+            }
+
+            /* Contact Button */
+            .contect-child a {
+                margin-left: 0;
+                text-align: center;
+                margin-left: 23%;
+            }
+        }
+
+
+
+        /* ===========================
+   📱 SMALL MOBILE — max-width: 480px
+   ===========================*/
+        @media (max-width: 480px) {
+
+            /* Navbar */
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .links {
+                gap: 15px;
+            }
+
+            /* Hero */
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero h2 {
+                font-size: 1.3rem;
+            }
+
+            .hero .p1 {
+                font-size: 24px;
+            }
+
+            .hero .p2 {
+                font-size: 15px;
+            }
+
+            .button1,
+            .button2 {
+                width: 140px;
+                height: 45px;
+                font-size: 14px;
+            }
+
+            .pic {
+                height: 240px;
+                width: 160px;
+            }
+
+            /* Cards */
+            .card-p {
+                width: 90%;
+            }
+
+            /* Contact Page */
+            .contect-child h1 {
+                font-size: 2rem;
+                line-height: 3rem;
+            }
+
+            .contect-child p {
+                font-size: 1rem;
+            }
+
+            footer p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-parent">
+                <h2 class="logo">Portfolio</h2>
+                <ul class="links">
+                    <li> <a href="#hero">Home</a></li>
+                    <li> <a href="#about-section">About</a></li>
+                    <li> <a href="#project">Projects</a></li>
+                    <li> <a href="#contect">Contect</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <section class="hero-section" name="hero" id="hero">
+        <div class="parent">
+            <div class="hero">
+                <h2>Hi, I'm</h2>
+                <div class="pic-parent">
+                    <div class="hero-title">
+                        <h1>Dilkhush Hinuniya</h1>
+                    </div>
+                    <div class="pic"></div>
+                </div>
+                <p class="p1">Front-End Developer</p>
+                <p class="p2">I craft exceptional digital experiences with modern technologies<br>and creative
+                    problem-solving.</p>
+            </div>
+            <br><br><br><br>
+            <div class="hero-btn">
+                <a class="button1" href="#project">View My Work</a>
+                <a class="button2" href="#">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+    <section class="about-section" name="about" id="about-section">
+        <div class="about">
+            <h1><b>About Me</b></h1>
+            <h3><b>I am a front-end developer who enjoys creating clean, functional, and bfully responsive websites
+                    that work smoothly across all devices. I focus on bwriting clear, maintainable code and
+                    improving my skills by building real-world bprojects. I also have strong knowledge of Git and
+                    GitHub, which I use for bversion control, collaboration, and keeping my development workflow
+                    organized. bIn addition, I know how to use AI tools to speed up development, debug issues,
+                    bgenerate ideas, and boost productivity. Combining my coding skills with Git/bGitHub, AI, and
+                    responsive design, I aim to build better, faster, and more buser-friendly web experiences while
+                    continuously growing as a developer.</b></h3>
+        </div>
+    </section>
+    <section class="Project" name="project" id="project">
+        <div class="project-parent">
+
+            <h1>Featured Projects</h1>
+
+            <div class="card-flex">
+                <!-- card-1 -->
+                <div class="card-p">
+                    <h2>Calculator</h2>
+                    <img src="pro1.png" alt="" style="height: 150px; width: 300px; margin: 10px 0 10px 0;">
+                    <p>A modern calculator built with HTML, CSS, and JavaScript.</p>
+                    <a href="calculator.html">View Project</a>
+                </div>
+                <!-- card-2 -->
+                <div class="card-p">
+                    <h2>E-Commerce Website</h2>
+                    <img src="p1.png" alt="" style="height: 150px; width: 300px; margin: 10px 0 10px 0;">
+                    <p>A responsive e-commerce website built with HTML, CSS, and JavaScript.</p>
+                    <a href="a1.html">View Project</a>
+                </div>
+
+                <!-- card-3 -->
+                <div class="card-p">
+                    <h2>Portfolio Website</h2>
+                    <img src="p2.png" alt="" style="height: 150px; width: 300px; margin: 10px 0 10px 0;">
+                    <p>A responsive Portfolio website built with HTML, CSS, and JavaScript.</p>
+                    <a href="a2.html">View Project</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTECT PAGE -->
+    <section class="contect" name="contect" id="contect">
+        <div class="contect-pg">
+            <div class="contect-child">
+                <h1>Let's Build Something Amazing</h1>
+                <p>I'm always open to discussing new projects, creative ideas, or <br> opportunities to be part of your
+                    vision.</p>
+                <a
+                    href="https://docs.google.com/forms/d/e/1FAIpQLSfX0sNUxq2B2LX5RmAsDjairQGjDmlhC0rjer5a4O2QYym2Jw/viewform?usp=publish-editor">Start
+                    a Conversation</a>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <p>© 2024 Portfolio. Crafted with passion.</p>
+    </footer>
+</body>
+
+</html>
