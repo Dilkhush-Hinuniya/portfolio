@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Modern Calculator</title>
+    <style>
+        :root {
+            --bg-1: linear-gradient(135deg, #0f172a 0%, #07112a 100%);
+            --card-bg: rgba(255, 255, 255, 0.06);
+            --glass: rgba(255, 255, 255, 0.04);
+            --accent: #7c5cff;
+            --accent-2: #00d4ff;
+            --muted: rgba(255, 255, 255, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --btn-shadow: 0 6px 18px rgba(12, 15, 30, 0.6);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px;
+            color: #fff;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Card */
+        .calc-wrap {
+            width: 360px;
+            border-radius: 20px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.02));
+            padding: 18px;
+            backdrop-filter: blur(8px) saturate(120%);
+            box-shadow: 0 12px 40px rgba(2, 6, 23, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: floatIn 600ms cubic-bezier(.2, .9, .3, 1) forwards;
+        }
+
+        @keyframes floatIn {
+            to {
+                transform: none;
+                opacity: 1
+            }
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .brand {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            color: #021;
+            box-shadow: 0 6px 18px rgba(124, 92, 255, 0.18);
+            transform: rotate(-8deg);
+        }
+
+        .title {
+            font-weight: 600;
+            font-size: 14px
+        }
+
+        .sub {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        /* Display */
+        .display {
+            height: 86px;
+            border-radius: 14px;
+            padding: 12px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            margin-bottom: 14px;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .display .expr {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.1;
+            min-height: 18px;
+            word-break: break-all
+        }
+
+        .display .result {
+            font-size: 28px;
+            font-weight: 700;
+            margin-top: 6px;
+            letter-spacing: 0.6px
+        }
+
+        /* Buttons grid */
+        .keys {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px
+        }
+
+        button.key {
+            border: 0;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            transition: transform 160ms cubic-bezier(.2, .9, .3, 1), box-shadow 160ms;
+            box-shadow: var(--btn-shadow);
+            background: var(--glass);
+            backdrop-filter: blur(6px);
+            color: var(--muted);
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button.key:focus {
+            box-shadow: 0 8px 20px rgba(124, 92, 255, 0.16);
+            transform: translateY(-3px)
+        }
+
+        button.key:hover {
+            transform: translateY(-4px)
+        }
+
+        button.key:active {
+            transform: translateY(-1px) scale(.996)
+        }
+
+        /* special styles */
+        .op {
+            background: linear-gradient(180deg, rgba(124, 92, 255, 0.18), rgba(0, 212, 255, 0.06));
+            color: #fff
+        }
+
+        .eq {
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            color: #021;
+            box-shadow: 0 12px 30px rgba(124, 92, 255, 0.22)
+        }
+
+        .wide {
+            grid-column: span 2
+        }
+
+        /* tiny ripple */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple 600ms linear;
+            opacity: .6;
+            background: rgba(255, 255, 255, 0.12)
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(6);
+                opacity: 0
+            }
+        }
+
+        /* footer */
+        .hint {
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--muted);
+            text-align: center
+        }
+
+        /* responsive */
+        @media (max-width:420px) {
+            .calc-wrap {
+                width: 92vw
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="calc-wrap" role="application" aria-label="Calculator">
+
+        <div>
+            <div class="title">Calculator</div>
+            <!-- <div class="sub">clean • animated • keyboard friendly</div> -->
+        </div>
+        </div>
+        <!-- <div class="sub">v1.0</div>/ -->
+        </div>
+
+        <div class="display" id="display" aria-live="polite">
+            <div class="expr" id="expr">0</div>
+            <div class="result" id="result">0</div>
+        </div>
+
+        <div class="keys" role="group" aria-label="calculator keys">
+            <button class="key" data-action="clear">AC</button>
+            <button class="key" data-action="back">⌫</button>
+            <button class="key" data-value="%">%</button>
+            <button class="key op" data-value="/">÷</button>
+
+            <button class="key" data-value="7">7</button>
+            <button class="key" data-value="8">8</button>
+            <button class="key" data-value="9">9</button>
+            <button class="key op" data-value="*">×</button>
+
+            <button class="key" data-value="4">4</button>
+            <button class="key" data-value="5">5</button>
+            <button class="key" data-value="6">6</button>
+            <button class="key op" data-value="-">−</button>
+
+            <button class="key" data-value="1">1</button>
+            <button class="key" data-value="2">2</button>
+            <button class="key" data-value="3">3</button>
+            <button class="key op" data-value="+">+</button>
+
+            <button class="key wide" data-value="0">0</button>
+            <button class="key" data-value=".">.</button>
+            <button class="key eq" data-action="calculate">=</button>
+        </div>
+
+        <div class="hint">Type numbers and operators. Enter = evaluate. Esc = clear. Backspace = delete.</div>
+    </main>
+
+    <script>
+        (function () {
+            const exprEl = document.getElementById('expr');
+            const resultEl = document.getElementById('result');
+            const display = document.getElementById('display');
+            let expression = '';
+
+            function updateDisplay() {
+                exprEl.textContent = expression || '0';
+                resultEl.textContent = safePreview(expression) || '0';
+            }
+
+            function safePreview(expr) {
+                if (!expr) return '';
+                try {
+                    const val = safeEvaluate(expr);
+                    if (val === undefined) return '';
+                    return formatNumber(val);
+                } catch (e) {
+                    return '';
+                }
+            }
+
+            function formatNumber(v) {
+                if (Number.isFinite(v)) {
+                    // reduce long decimals
+                    let s = String(v);
+                    if (s.indexOf('.') >= 0) {
+                        s = Number(v).toFixed(8).replace(/\.?(0+)$/, '');
+                    }
+                    // add group separators for large numbers
+                    const parts = s.split('.');
+                    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+                    return parts.join('.');
+                }
+                return String(v);
+            }
+
+            // Replace percentages like 50% -> (50/100)
+            function percentize(input) {
+                return input.replace(/(\d+(?:\.\d+)?)%/g, '($1/100)');
+            }
+
+            // very small input sanitizer: allow digits, operators, parentheses, dots and spaces
+            function isAllowed(input) {
+                return /^[0-9+\-*/().%\s,]+$/.test(input);
+            }
+
+            function safeEvaluate(input) {
+                if (!input) return 0;
+                // convert unicode operators to JS
+                let expr = input.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+                expr = percentize(expr);
+                // remove commas from displayed numbers
+                expr = expr.replace(/,/g, '');
+                if (!isAllowed(expr)) throw new Error('Invalid characters');
+                // prevent code injection by rejecting consecutive letters or other tokens
+                // Use Function to evaluate (safer than eval in this context)
+                // Limit length to something reasonable
+                if (expr.length > 120) throw new Error('Expression too long');
+                // disallow sequences like '++' at start? We'll let JS handle it.
+                try {
+                    // eslint-disable-next-line no-new-func
+                    const fn = new Function('return ' + expr);
+                    const res = fn();
+                    if (typeof res === 'number' && !Number.isFinite(res)) throw new Error('Non-finite');
+                    return res;
+                } catch (e) {
+                    throw e;
+                }
+            }
+
+            // input handlers
+            function pressValue(val) {
+                // allow only single dot per current number block
+                if (val === '.') {
+                    // find the last token (after operator)
+                    const last = expression.split(/[+\-*/()]/).pop();
+                    if (last && last.includes('.')) return; // ignore
+                    if (last === '') {
+                        // if starts a new number with dot, prepend 0
+                        expression += '0';
+                    }
+                }
+
+                // prevent leading zeros like 0001
+                if (/^[0]$/.test(expression) && /[0-9]/.test(val)) {
+                    expression = expression.slice(0, -1);
+                }
+
+                expression += val;
+                updateDisplay();
+            }
+
+            function doClear() { expression = ''; updateDisplay(); }
+            function doBack() { expression = expression.slice(0, -1); updateDisplay(); }
+
+            function doCalculate() {
+                try {
+                    const val = safeEvaluate(expression);
+                    expression = String(Number(val.toFixed(8))); // store simplified
+                    updateDisplay();
+                    // small confetti-ish pulse on success
+                    display.animate([
+                        { boxShadow: '0 12px 40px rgba(124,92,255,0.06)' },
+                        { boxShadow: '0 40px 120px rgba(124,92,255,0.12)' }
+                    ], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1)', direction: 'alternate', iterations: 1 });
+                } catch (e) {
+                    resultEl.textContent = 'Error';
+                    resultEl.style.color = '#ffb4b4';
+                    setTimeout(() => { resultEl.style.color = ''; updateDisplay(); }, 800);
+                }
+            }
+
+            // attach button clicks + ripple
+            document.querySelectorAll('.key').forEach(btn => {
+                btn.addEventListener('click', (ev) => {
+                    const a = btn.getAttribute('data-action');
+                    const v = btn.getAttribute('data-value');
+                    createRipple(ev.currentTarget, ev);
+                    if (a === 'clear') return doClear();
+                    if (a === 'back') return doBack();
+                    if (a === 'calculate') return doCalculate();
+                    if (v) pressValue(v);
+                });
+            });
+
+            function createRipple(target, ev) {
+                const r = document.createElement('span');
+                r.className = 'ripple';
+                const rect = target.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height) * 1.2;
+                r.style.width = r.style.height = size + 'px';
+                r.style.left = (ev.clientX - rect.left - size / 2) + 'px';
+                r.style.top = (ev.clientY - rect.top - size / 2) + 'px';
+                target.appendChild(r);
+                r.addEventListener('animationend', () => r.remove());
+            }
+
+            // keyboard support
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); doCalculate(); return; }
+                if (e.key === 'Escape') { doClear(); return; }
+                if (e.key === 'Backspace') { doBack(); return; }
+                // map * and / and percent
+                if (/^[0-9]$/.test(e.key)) { pressValue(e.key); return; }
+                if (e.key === '.') { pressValue('.'); return; }
+                if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/') { pressValue(e.key); return; }
+                if (e.key === '%') { pressValue('%'); return; }
+                if (e.key === '(' || e.key === ')') { pressValue(e.key); return; }
+            });
+
+            // expose some functions for console debugging
+            window.calc = { safeEvaluate, setExpression: (s) => { expression = s; updateDisplay(); }, getExpression: () => expression };
+
+            // init
+            doClear();
+        })();
+    </script>
+</body>
+
+</html>
